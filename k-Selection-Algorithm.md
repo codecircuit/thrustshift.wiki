@@ -18,7 +18,7 @@ Another way to implement the histogram is a threadfence technique, which determi
 ticket counters are two integers, which must be set to zero before the threadfence kernel is executed.
 
 Similar to the `threadfence` scheme, an additional kernel launch to sum the histograms can be avoided, if the final value for each bin is written
-atomically to global memory by each block. This requires a zero initialization of the final histogram, which is included in the benchmarks. We call this scheme `atomic`.
+atomically to global memory by each block. This requires a zero initialization of the final histogram, which is included in the benchmarks. The parameter `num_histograms` is for this scheme just equal to the grid dimension. We call this scheme `atomic`.
 
 For further comparison we show the performance of CUB's histogram device primitive. We call this scheme `cub`.
 
