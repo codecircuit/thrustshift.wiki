@@ -28,6 +28,6 @@ The timings were measures with NVIDIA nsight compute profiler. As expected, the 
 
 Various combinations are possible to find the byte prefix and launching the next histogram calculation. The scan can be calculated on the device and we copy the `prefix` and the `bit_offset` values to the host and launch the next histogram calculation. The scan can also be calculated on the host by accessing the histogram values directly, which are saved in a unified memory buffer. We can also instruct everything from the device and launch the histogram calculation with dynamic parallelism. In that way one single block calculates the scan of the histogram and launches the next histogram calculation if necessary. However, just launching the kernel four times from the host and writing the `prefix` and `bit_offset` to global GPU memory is the best performing variant.
  
-TODO: compare with a pure CPU implementation, which uses an ordered set.
-TODO: evaluate 8-pass idea for on-chip k-selection implementation.
-TODO: evaluate stronger shared memory histogram privatization to single GPU threads.
+TODO: compare with a pure CPU implementation, which uses an ordered set.  
+TODO: evaluate 8-pass idea for on-chip k-selection implementation.  
+TODO: evaluate stronger shared memory histogram privatization to single GPU threads.  
