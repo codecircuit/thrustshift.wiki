@@ -26,10 +26,8 @@ For further comparison we show the performance of CUB's histogram device primiti
 
 The timings were measures with NVIDIA nsight compute profiler. As expected, the schemes with the last block calculating the summation of the histograms increase in time for large values of `num_histograms`. The tuning parameter `num_sh_histograms` does not affect performance and for further benchmarks we choose `num_sh_histograms = 1`.
 
-Various combinations are possible to find the byte prefix and launching the next histogram calculation. The scan can be calculated on the device and we copy the `prefix` and the `bit_offset` values to the host and launch the next histogram calculation. This scheme is called `devicescan-hostlaunch`.
-
-The scan can also be calculated on the host by accessing the histogram values directly, which are saved in a unified memory buffer. This scheme is called `hostscan-hostlaunch`.
-
-We can also instruct everything from the device and launch the histogram calculation with dynamic parallelism. In that way one single block calculates the scan of the histogram and launches the next histogram calculation if necessary. We call this scheme `devicescan-devicelaunch`.
-
+Various combinations are possible to find the byte prefix and launching the next histogram calculation. The scan can be calculated on the device and we copy the `prefix` and the `bit_offset` values to the host and launch the next histogram calculation. The scan can also be calculated on the host by accessing the histogram values directly, which are saved in a unified memory buffer. We can also instruct everything from the device and launch the histogram calculation with dynamic parallelism. In that way one single block calculates the scan of the histogram and launches the next histogram calculation if necessary. However, just launching the kernel four times from the host and writing the `prefix` and `bit_offset` to global GPU memory is the best performing variant.
+ 
 TODO: compare with a pure CPU implementation, which uses an ordered set.
+TODO: evaluate 8-pass idea for on-chip k-selection implementation.
+TODO: evaluate stronger shared memory histogram privatization to single GPU threads.
