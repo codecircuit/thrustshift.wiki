@@ -9,7 +9,7 @@ __global__ void f(It it, It other_it, float scalar) {
 }
 ```
 
-This pattern occurs often if an operation is executed for multiple inputs, which are treated equally. Writing the for-loop explicitly bloats the code size and decreases the readability of the kernel. Thrustshift's `multi_iterator` provides a nice abstraction for these pattern:
+This pattern occurs often if an operation is executed for multiple inputs, which are treated equally. Writing the for-loop explicitly bloats the code size and decreases the readability of the kernel. Thrustshift's `multi_iterator` provides a nice abstraction for this pattern:
 
 ```cpp
 #include <thrustshift/arithmetic-multi-iterator-reference.h>
